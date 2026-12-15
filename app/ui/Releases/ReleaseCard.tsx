@@ -11,6 +11,7 @@ export type Release = {
 	number_songs: number | null;
 	release_date: string | null;
 	budget: number | null;
+	created_at: string | null;
 };
 
 type ReleaseCardProps = {
@@ -72,7 +73,10 @@ export default function ReleaseCard({
 				{releaseDate && <p className="text-black/50">{releaseDate}</p>}
 			</div>
 
-			<ProgressBar current={1} total={10} />
+			<ProgressBar
+				startDate={release.created_at}
+				endDate={release.release_date}
+			/>
 
 			<div className="flex gap-2 mt-4">
 				<ButtonLink href={`/releases/${release.id}`}>Voir plus</ButtonLink>

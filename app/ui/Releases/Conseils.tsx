@@ -40,7 +40,7 @@ export default function Conseils({ releaseId }: Props) {
 
 	return (
 		<>
-			<article className="bg-white p-4 rounded-lg w-full flex flex-col gap-2">
+			<section className="bg-white p-4 rounded-lg w-full flex flex-col gap-2">
 				<h2 className="text-lg font-bold">Conseils</h2>
 
 				{loading ? (
@@ -49,7 +49,7 @@ export default function Conseils({ releaseId }: Props) {
 					<p className="text-gray-500">Aucun conseil disponible.</p>
 				) : (
 					conseils.map((conseil, index) => (
-						<div key={conseil.id}>
+						<article key={conseil.id}>
 							{index > 0 && <hr className="my-2 text-gray-300" />}
 							<div className="flex gap-4 items-center">
 								<span
@@ -63,10 +63,10 @@ export default function Conseils({ releaseId }: Props) {
 									</p>
 								</div>
 							</div>
-						</div>
+						</article>
 					))
 				)}
-			</article>
+			</section>
 		</>
 	);
 }

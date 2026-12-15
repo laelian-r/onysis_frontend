@@ -9,6 +9,7 @@ import { Button, ButtonLink } from "@/app/ui/Button";
 import ReleaseCard from "@/app/ui/Releases/ReleaseCard";
 import Conseils from "@/app/ui/Releases/Conseils";
 import { useEffect, useState } from "react";
+import Playlists from "@/app/ui/Releases/Playlists";
 
 export default function ArticlePage() {
 	const { user, loading: authLoading } = useAuth();
@@ -41,9 +42,10 @@ export default function ArticlePage() {
 	const isOwner = user && release.user_id === user.id;
 
 	return (
-		<div className="flex flex-col gap-4">
+		<section className="flex flex-col gap-4">
 			<ReleaseCard key={release.id} release={release} isNextRelease={false} />
 			<Conseils releaseId={release.id} />
-		</div>
+			<Playlists />
+		</section>
 	);
 }
